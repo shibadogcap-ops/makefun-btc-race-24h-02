@@ -5,8 +5,8 @@
 //     per-symbol array, warm-up batches included (their bars count).
 //   - Entry (once, never before): the bot has never bought, the batch seq is
 //     below NO_ENTRY_AFTER_SEQ, at least LOOKBACK_LONG bars of history exist,
-//     and BOTH trailing returns meet their floors — the 120-bar return at
-//     ENTRY_LONG_BPS (+1.00%) and the 30-bar return at ENTRY_SHORT_BPS
+//     and BOTH trailing returns meet their floors — the 60-bar return at
+//     ENTRY_LONG_BPS (+0.50%) and the 30-bar return at ENTRY_SHORT_BPS
 //     (+0.25%). Returns are computed on integer closes by bigint
 //     cross-multiplication: (now - ref) * BPS >= bps * ref.
 //   - Size: 98% of cash (CASH_FRACTION_NUM / CASH_FRACTION_DEN), capped by
@@ -24,8 +24,8 @@
 
 import { BPS, runBars, type BarsState, type OrderInput } from './vendor/makefun-bars.ts';
 
-const LOOKBACK_LONG = 120;
-const ENTRY_LONG_BPS = 100n;
+const LOOKBACK_LONG = 60;
+const ENTRY_LONG_BPS = 50n;
 const LOOKBACK_SHORT = 30;
 const ENTRY_SHORT_BPS = 25n;
 const STOP_BPS = 350n;
